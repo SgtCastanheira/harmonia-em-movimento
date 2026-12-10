@@ -18,7 +18,7 @@ import { CtaFooter } from '../sections/footer';
   template: `
     <a class="skip" routerLink="." fragment="conteudo">Pular para o conteúdo</a><hm-header />
     <main id="conteudo" tabindex="-1">
-      <hm-hero /><hm-services /><hm-guide /><hm-pilates /><hm-clinic />
+      <hm-hero /><hm-clinic /><hm-services /><hm-guide /><hm-pilates />
       <hm-steps /><hm-faq /><hm-instagram /><hm-location />
     </main>
     <hm-cta-footer />`,

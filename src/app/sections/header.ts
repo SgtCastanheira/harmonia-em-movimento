@@ -14,9 +14,9 @@ import { Bell } from './notices';
   selector: 'hm-header',
   imports: [Bell, HmIcon, MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, RouterLink, RouterLinkActive],
   template: `
-    <mat-toolbar class="site-header">
+    <mat-toolbar class="site-header" role="banner">
       <div class="wrap bar">
-        <a class="brand" routerLink="/" fragment="inicio" aria-label="Harmonia em Movimento, início">
+        <a class="brand" routerLink="/" fragment="inicio">
           <img src="assets/logo-hm.jpg" alt="" width="48" height="48">
           <span><strong>{{ c.name }}</strong><small>{{ c.slogan }}</small></span>
         </a>

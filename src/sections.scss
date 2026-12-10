@@ -63,7 +63,7 @@
 .rear p { margin: 0; color: var(--hm-muted); font-size: .95rem; }
 .rear ul { margin: 0; padding-left: 18px; font-size: .92rem; color: var(--hm-ink); display: grid; gap: 2px; }
 .rear .wa-cta { margin-top: auto; width: 100%; }
-.flip-back { background: none; border: 0; color: var(--hm-muted); font-size: .85rem; text-decoration: underline; cursor: pointer; padding: 2px; align-self: center; }
+.flip-back { background: none; border: 0; color: var(--hm-muted); font-size: .85rem; text-decoration: underline; cursor: pointer; padding: 0 20px; min-height: 44px; align-self: center; }
 @media (hover: hover) and (any-pointer: fine) and (not (any-pointer: coarse)) { .flip-back { display: none; } }
 .flip:not(.flipped) .rear a, .flip:not(.flipped) .rear button { visibility: hidden; }
 @media (max-width: 700px) {
@@ -124,7 +124,7 @@
 @keyframes bubIn { to { opacity: 1; transform: none; } }
 .fa-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; } .fa-cta small { color: var(--hm-muted); }
 @media (prefers-reduced-motion: reduce) { .bub { animation: none; opacity: 1; transform: none; } }
-.num { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: none; color: var(--hm-gold); }
+.num { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: none; color: var(--hm-gold-text); }
 .with-ico { display: flex; align-items: center; gap: 12px; }
 h2.with-ico { font-size: 2rem; margin-bottom: 20px; }
 .compare .card { display: grid; gap: 10px; align-content: start; } .compare p { margin: 0; color: var(--hm-muted); }
@@ -160,7 +160,7 @@ address p { display: flex; gap: 12px; align-items: flex-start; margin: 6px 0; } 
 .footer a { display: block; color: #fff; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; } .footer a:hover { color: var(--hm-gold-soft); }
 .foot-grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .foot-end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 32px; padding: 20px 0; border-top: 1px solid rgba(233,217,180,.3); font-size: .9rem; }
-.fab { isolation: isolate; position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #1faa59; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.fab { isolation: isolate; position: fixed; right: max(26px, env(safe-area-inset-right)); bottom: max(26px, env(safe-area-inset-bottom)); z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #1faa59; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 .fab .hm-icon { width: 30px; height: 30px; } .fab:hover { background: #178a47; }
 .hm-dialog .mdc-dialog__surface { border-radius: var(--hm-radius) !important; }
 
@@ -316,7 +316,7 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 /* ---------- WhatsApp flutuante pulsando ---------- */
 .fab::before, .fab::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #1faa59; z-index: -1; animation: pulse 2.4s ease-out infinite; }
 .fab::after { animation-delay: 1.2s; }
-@keyframes pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fab::before, .fab::after { display: none; } }
 
 /* Colunas únicas nunca crescem além da tela (celular) */
@@ -415,11 +415,12 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 .sbar { position: relative; flex: 1; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sbar::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.4); transition: background .3s; }
 .sbar.done::before, .sbar.now::before { background: #fff; } .sbar:disabled { cursor: default; }
+.pw-bars .sbar:focus-visible { border-radius: 6px; box-shadow: 0 0 0 5px rgba(8,34,28,.8); } /* halo escuro: o anel branco se destaca mesmo sobre foto clara */
 .pr-cap { position: absolute; z-index: 2; left: 0; bottom: 0; padding: 10px 18px; background: var(--hm-forest); border-top-right-radius: var(--hm-radius); display: grid; line-height: 1.2; }
 .pr-cap small { color: var(--hm-gold-soft); font-size: .75rem; } .pr-cap strong { color: #fff; font-size: 1.1rem; }
 .pw-body { padding: clamp(16px, 3vw, 28px); display: grid; gap: 14px; align-content: start; }
 .pw-head { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
-.pw-count { color: var(--hm-gold); font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+.pw-count { color: var(--hm-gold-text); font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
 .pw-back { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; color: var(--hm-green); font: 600 .9rem Inter, sans-serif; cursor: pointer; } .pw-back .mat-icon { width: 18px; height: 18px; font-size: 18px; }
 .pw-step { display: grid; gap: 14px; animation: stepIn .35s ease; }
 @keyframes stepIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
@@ -435,13 +436,13 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 .pw-opt .mat-icon { color: var(--hm-green); } .pw-opt strong { font-size: 1.25rem; } .pw-opt small { color: var(--hm-muted); font-size: .82rem; }
 .pw-opt:hover { border-color: var(--hm-gold); } .pw-opt.on { background: var(--hm-green); border-color: var(--hm-green); color: #fff; } .pw-opt.on .mat-icon, .pw-opt.on small { color: #d9f0e6; }
 .pw-sum { margin: 0; display: grid; border: 1px solid var(--hm-gold-soft); border-radius: var(--hm-radius); background: #fff; overflow: hidden; }
-.pw-sum > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 14px; } .pw-sum > div + div { border-top: 1px solid var(--hm-gold-soft); }
-.pw-sum dt { color: var(--hm-gold); font-size: .78rem; font-weight: 700; letter-spacing: .06em; } .pw-sum dd { margin: 0; font-weight: 600; color: var(--hm-forest); }
+.pw-sum > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; padding: 12px 14px; } .pw-sum > div + div { border-top: 1px solid var(--hm-gold-soft); }
+.pw-sum dt { color: var(--hm-gold-text); font-size: .78rem; font-weight: 700; letter-spacing: .06em; } .pw-sum dd { margin: 0; font-weight: 600; color: var(--hm-forest); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pw-sum button { background: none; border: 0; color: var(--hm-green); font: 600 .85rem Inter, sans-serif; text-decoration: underline; cursor: pointer; }
 .pr-cta { display: grid; gap: 12px; grid-template-columns: auto auto; justify-content: start; }
 .pr-more { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border: 2px solid var(--hm-green); border-radius: var(--hm-radius); color: var(--hm-green); font-weight: 700; font-size: .95rem; text-decoration: none; transition: background .2s; } .pr-more:hover { background: var(--hm-mint); }
 .pw .note { margin: 0; color: var(--hm-muted); font-size: .88rem; }
-@media (max-width: 520px) { .pr-cta { grid-template-columns: minmax(0, 1fr); } .pw-sum > div { grid-template-columns: 82px minmax(0, 1fr) auto; } }
+@media (max-width: 520px) { .pr-cta { grid-template-columns: minmax(0, 1fr); } .pw-sum > div { grid-template-columns: 82px minmax(0, 1fr); } }
 .plogo img { mix-blend-mode: multiply; }
 .pwa-top h2 { text-align: left; padding: 0 !important; } .pwa-top div { min-width: 0; }
 @media (max-width: 420px) { .seg button { font-size: .86rem; } }
@@ -471,7 +472,7 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 @media (max-width: 420px) { .brand strong { font-size: .88rem; } .bar { gap: 2px; } .bell { width: 40px; height: 40px; } }
 .hours li span:last-child { white-space: nowrap; }
 .foot-grid nav a, .foot-link { min-height: 44px; display: flex; align-items: center; }
-.bell-badge { top: 1px; right: -2px; min-width: 14px; height: 14px; padding: 0 3px; font-size: .62rem; line-height: 14px; border-width: 2px; border-radius: 9px; }
+.bell-badge { top: 0; right: -3px; min-width: 16px; height: 16px; padding: 0 3px; font-size: .7rem; line-height: 16px; border-width: 2px; border-radius: 10px; }
 
 .faq-help { margin-top: 0; }
 
@@ -498,7 +499,6 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 @media (max-width: 959px) { .ig .phone, .ig .phone-wrap { display: none; } }
 
 /* Refinamento no estilo shadcn/ui: bordas finas, sombras suaves, anel de foco */
-:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(166,124,46,.45); border-radius: 8px; }
 .card { border: 1px solid rgba(166,124,46,.45); box-shadow: 0 1px 2px rgba(18,63,54,.06), 0 1px 3px rgba(18,63,54,.05); transition: box-shadow .2s, border-color .2s, transform .2s; }
 .card:hover { border-color: var(--hm-gold); box-shadow: 0 6px 16px rgba(18,63,54,.10); }
 .eyebrow { display: inline-flex; width: fit-content; padding: 4px 12px; border-radius: 999px; background: rgba(166,124,46,.12); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
@@ -633,3 +633,43 @@ img { -webkit-user-drag: none; }
 .sbar::before { top: 16px; }
 a.back-link { min-height: 44px; margin-bottom: 8px; }
 .pw-sum button { min-height: 40px; padding: 0 8px; }
+
+/* ---------- Equipe: foto em preto e branco que ganha cor no hover ---------- */
+.crew { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; }
+.crew-item { flex: 0 1 calc((100% - 3 * 20px) / 4); min-width: 150px; text-align: center; }
+.crew-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid rgba(166,124,46,.55); background: var(--hm-green); }
+.crew-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: opacity .7s ease, transform 1.1s ease; }
+.crew-photo .cor { opacity: 0; }
+.crew-item:hover .cor, .crew-item:focus-within .cor { opacity: 1; }
+.crew-item:hover .crew-photo img { transform: scale(1.04); }
+.crew-name { display: block; padding-top: 14px; font-family: var(--hm-serif, Georgia, serif); font-size: 1.15rem; color: var(--hm-green); }
+@media (hover: none) { .crew-photo .cor { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .crew-photo img { transition: none; } }
+
+/* ---------- Sócia: retrato em destaque, moldura dourada e filete interno ---------- */
+.ceos { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: clamp(24px, 4vw, 56px); margin-top: 40px; }
+@media (max-width: 700px) { .ceos { grid-template-columns: minmax(0, 340px); } }
+.partner { margin: 0; text-align: center; }
+.crew-divider { display: flex; align-items: center; gap: 24px; margin: 48px 0 0; }
+.crew-divider::before, .crew-divider::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: #fff; box-shadow: 0 1px 2px rgba(18,63,54,.22), 0 2px 6px rgba(18,63,54,.1); }
+.crew-divider img { width: 84px; height: auto; }
+.crew-role { display: block; padding-top: 4px; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a6420; }
+.partner-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; display: grid; place-items: center; color: var(--hm-gold); background: linear-gradient(180deg, #1b1f1d, #04100c); border: 1px solid var(--hm-gold); }
+.partner-photo::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(166,124,46,.6); pointer-events: none; }
+.partner-photo .mat-icon { width: 96px; height: 96px; font-size: 96px; opacity: .6; }
+.partner-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: opacity .7s ease; }
+.partner-photo .cor { opacity: 0; }
+.partner:hover .cor, .partner:focus-within .cor { opacity: 1; }
+@media (hover: none) { .partner-photo .cor { opacity: 1; } }
+.partner figcaption { display: grid; gap: 6px; padding-top: 18px; }
+.partner-name { font-family: var(--hm-serif, Georgia, serif); font-size: 1.5rem; line-height: 1.25; color: var(--hm-green); }
+.partner-role { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8a6420; }
+.partner-role i { font-style: normal; margin: 0 6px; }
+.partner-text { color: var(--hm-muted); }
+
+/* Ícone do WhatsApp centralizado no círculo verde */
+.fab .hm-icon { display: flex; align-items: center; justify-content: center; }
+.fab .hm-icon svg { display: block; width: 100%; height: 100%; }
+
+/* O botão mora dentro do .footer: impede que `.footer a` (display:block, padding) descentralize o ícone */
+.footer a.fab { display: grid; place-items: center; padding: 0; }

@@ -20,11 +20,11 @@ const DAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quint
           <span class="eyebrow">Onde Estamos</span><h2>Visite a Harmonia <em>em Movimento</em></h2><hr class="rule">
 
           <div class="contact-list">
-            <a class="contact" [href]="c.mapsUrl" target="_blank" rel="noopener" aria-label="Abrir o endereço no Google Maps">
+            <a class="contact" [href]="c.mapsUrl" target="_blank" rel="noopener">
               <span class="ibadge"><hm-icon name="maps" /></span>
               <span class="contact-text"><strong>Endereço</strong>
                 <span>{{ c.address.line1 }}<br>{{ c.address.line2 }} · CEP {{ c.address.cep }}</span>
-                <em>{{ c.address.reference }}</em></span>
+                <em>{{ c.address.reference }}</em><span class="sr-only">Abre o Google Maps em outra aba</span></span>
               <mat-icon class="go" aria-hidden="true">open_in_new</mat-icon>
             </a>
           </div>

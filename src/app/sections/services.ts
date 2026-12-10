@@ -16,19 +16,19 @@ const DIR = -1;
           <div><span class="eyebrow">Nossos Serviços</span><h2>Nossas Especialidades</h2><hr class="rule"></div>
           <p class="lead">Passe o mouse (ou toque) em uma especialidade para conhecer o atendimento e falar direto com a equipe pelo WhatsApp.</p>
         </div>
-        <div #track class="grid g4 flip-grid" (pointerdown)="hold()" (pointerup)="release()" (pointercancel)="release()" (touchstart)="hold()" (touchend)="release()" (scroll)="onScroll()">
+        <div #track class="grid g4 flip-grid" (pointerdown)="hold()" (pointerup)="release()" (pointercancel)="release()" (touchstart)="hold()" (touchend)="release()">
           @for (s of services; track s.id) {
             <article class="flip" [class.flipped]="flipped()[s.id]" [id]="'esp-' + s.id"
               (pointerenter)="mouse($event, s.id, true)" (pointerleave)="mouse($event, s.id, false)"
               (focusin)="focus($event, s.id, true)" (focusout)="focus($event, s.id, false)">
               <div class="flip-in" [style.transform]="'rotateY(' + angle()[s.id] + 'deg)'">
-                <button type="button" class="face front" (click)="tap(s.id, $event)" [attr.aria-label]="s.name + ': ver detalhes'" [attr.aria-expanded]="!!flipped()[s.id]">
+                <button type="button" class="face front" (click)="tap(s.id, $event)" [attr.aria-expanded]="!!flipped()[s.id]">
                   <img [src]="s.image" alt="" [style.--pos]="s.pos">
                   <span class="shade"></span>
                   <span class="front-text">
                     <span class="tag">{{ s.tag }}</span>
                     <strong>{{ s.name }}</strong>
-                    <span class="hint"><mat-icon aria-hidden="true">touch_app</mat-icon>Passe o Mouse ou Toque</span>
+                    <span class="hint" aria-hidden="true"><mat-icon>touch_app</mat-icon>Passe o Mouse ou Toque</span>
                   </span>
                 </button>
                 <div class="face rear">
@@ -50,7 +50,7 @@ const DIR = -1;
 })
 export class Services implements AfterViewInit, OnDestroy {
   track = viewChild.required<ElementRef<HTMLElement>>('track');
-  private raf = 0; private paused = false; private dirn = 1; private resume = 0; private pos = 0; private self = false;
+  private raf = 0; private paused = false; private dirn = 1; private resume = 0; private pos = 0;
   ngAfterViewInit() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const step = () => {
@@ -58,9 +58,11 @@ export class Services implements AfterViewInit, OnDestroy {
       const max = el.scrollWidth - el.clientWidth;
       const mobile = el.scrollWidth > el.clientWidth + 4;
       if (mobile && !this.paused && !Object.values(this.flipped()).some(Boolean)) {
+        // Se algo moveu a fileira (dedo, teclado, leitor de tela), segue dali em vez de puxá-la de volta.
+        if (Math.abs(el.scrollLeft - this.pos) > 1.5) this.pos = el.scrollLeft;
         this.pos = Math.max(0, Math.min(max, this.pos + 0.35 * this.dirn));
         if (this.pos >= max) this.dirn = -1; else if (this.pos <= 0) this.dirn = 1;
-        this.self = true; el.scrollLeft = this.pos;
+        el.scrollLeft = this.pos;
       }
       this.raf = requestAnimationFrame(step);
     };
@@ -69,7 +71,6 @@ export class Services implements AfterViewInit, OnDestroy {
   ngOnDestroy() { cancelAnimationFrame(this.raf); clearTimeout(this.resume); }
   hold() { this.paused = true; clearTimeout(this.resume); }
   release() { clearTimeout(this.resume); this.resume = window.setTimeout(() => { this.paused = false; }, 4000); }
-  onScroll() { if (this.self) { this.self = false; return; } this.pos = this.track().nativeElement.scrollLeft; }
   services = SERVICES; wa = whatsappLink;
   angle = signal<Record<string, number>>({ fisioterapia: 0, pilates: 0, psicologia: 0, massoterapia: 0 });
   flipped = signal<Record<string, boolean>>({});

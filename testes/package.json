@@ -1,0 +1,21 @@
+{
+  "name": "harmonia-testes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes do site Harmonia em Movimento: segurança, acessibilidade, funcionamento, layout, SEO, instalação como app e desempenho",
+  "scripts": {
+    "test": "playwright test",
+    "test:publicado": "APP_URL=https://sgtcastanheira.github.io/harmonia-em-movimento/ playwright test",
+    "servir": "node apoio/servidor-pages.mjs",
+    "desempenho": "node desempenho/lighthouse.mjs",
+    "relatorio": "playwright show-report relatorios/html",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "lighthouse": "^13.0.0",
+    "typescript": "^5.9.0"
+  }
+}

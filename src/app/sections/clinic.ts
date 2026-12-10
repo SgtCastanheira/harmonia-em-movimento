@@ -19,19 +19,52 @@ import { Gallery } from './gallery';
           </ul>
         </div>
       </div>
-      <div class="wrap grid g3 team">
-        <article class="card person">
-          <div class="avatar" aria-hidden="true"><mat-icon>person</mat-icon></div>
-          <div><h3>Dra. Letícia Felix Alvarenga Ferreira</h3>
-          <p><strong>Fisioterapeuta · CREFITO-9 nº 397417-F</strong></p>
-          <p>Instrutora de Pilates. Diretora e responsável técnica da Harmonia em Movimento.</p></div>
-        </article>
-        <article class="card person soon">
-          <div class="avatar" aria-hidden="true"><mat-icon>group_add</mat-icon></div>
-          <div><h3>Demais Profissionais</h3><p>Espaço reservado para a equipe de psicologia, massoterapia e nutrição, com foto, nome e registro profissional.</p></div>
-        </article>
+      <div class="wrap">
+        <div class="ceos">
+          @for (m of ceos; track m.id) {
+            <figure class="partner">
+              <div class="partner-photo">
+                @if (m.foto) {
+                  <img [src]="'images/equipe/' + m.id + '-pb.webp'" [alt]="m.name" width="720" height="960">
+                  <img class="cor" [src]="'images/equipe/' + m.id + '-cor.webp'" alt="" width="720" height="960">
+                } @else {
+                  <mat-icon aria-hidden="true">person</mat-icon>
+                }
+              </div>
+              <figcaption>
+                <span class="partner-name">{{ m.name }}</span>
+                <span class="partner-role">{{ m.role }}@if (m.reg) {<i aria-hidden="true">|</i>{{ m.reg }}}</span>
+              </figcaption>
+            </figure>
+          }
+        </div>
+        <div class="crew-divider" aria-hidden="true"><img src="assets/monograma-hm.png" alt="" width="84" height="73"></div>
+        <ul class="crew" aria-label="Equipe">
+          @for (m of crew; track m.id) {
+            <li class="crew-item">
+              <div class="crew-photo">
+                <img [src]="'images/equipe/' + m.id + '-pb.webp'" [alt]="m.name" width="720" height="960" loading="lazy">
+                <img class="cor" [src]="'images/equipe/' + m.id + '-cor.webp'" alt="" width="720" height="960" loading="lazy">
+              </div>
+              <span class="crew-name">{{ m.name }}</span>
+              @if (m.role) { <span class="crew-role">{{ m.role }}</span> }
+            </li>
+          }
+        </ul>
       </div>
       <hm-gallery />
     </section>`,
 })
-export class Clinic {}
+export class Clinic {
+  /** CEOs. */
+  readonly ceos = [
+    { id: 'leticia', name: 'Dra. Letícia Felix Alvarenga Ferreira', role: 'CEO · Fisioterapeuta', reg: 'CREFITO-9 nº 397417-F', foto: true },
+    { id: 'beatriz', name: 'Dra. Beatriz Felix', role: 'CEO', reg: '', foto: true },
+  ];
+  readonly crew = [
+    { id: 'camila', name: 'Dra. Camila', role: 'Fisioterapeuta' },
+    { id: 'dorothy', name: 'Dra. Dorothy Santos', role: 'Fisioterapeuta' },
+    { id: 'mylleynny', name: 'Dra. Mylleynny', role: 'Psicóloga' },
+    { id: 'priscila', name: 'Dra. Priscila Fantinny', role: 'Estagiária de Fisioterapia' },
+  ];
+}

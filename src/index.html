@@ -2,12 +2,59 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>Harmonia em Movimento — Fisioterapia, Pilates, Psicologia e Massoterapia em Cuiabá</title>
+  <title>Harmonia em Movimento · Fisioterapia e Pilates em Cuiabá</title>
   <meta name="description" content="Clínica multidisciplinar em Cuiabá (CPA IV): fisioterapia, Pilates, psicologia e massoterapia. Agende pelo WhatsApp.">
   <meta name="theme-color" content="#0b5a4b">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    Endereço do site publicado. Quem lê o HTML sem rodar JavaScript (buscadores, prévia de link do WhatsApp)
+    só enxerga estes valores; src/app/seo.ts repete os mesmos endereços para as trocas de página.
+    Ao mudar o endereço do site, atualize: canonical, og:url, og:image, o JSON-LD abaixo, src/app/seo.ts
+    e public/sitemap.xml e public/robots.txt.
+  -->
+  <link rel="canonical" href="https://sgtcastanheira.github.io/harmonia-em-movimento/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Harmonia em Movimento">
+  <meta property="og:title" content="Harmonia em Movimento · Fisioterapia e Pilates em Cuiabá">
+  <meta property="og:description" content="Clínica multidisciplinar em Cuiabá (CPA IV): fisioterapia, Pilates, psicologia e massoterapia. Agende pelo WhatsApp.">
+  <meta property="og:url" content="https://sgtcastanheira.github.io/harmonia-em-movimento/">
+  <meta property="og:image" content="https://sgtcastanheira.github.io/harmonia-em-movimento/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logomarca da Harmonia em Movimento ao lado de uma aula de Pilates no estúdio">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Harmonia em Movimento",
+    "slogan": "Saúde que inspira",
+    "description": "Clínica multidisciplinar em Cuiabá: fisioterapia, Pilates, psicologia e massoterapia.",
+    "url": "https://sgtcastanheira.github.io/harmonia-em-movimento/",
+    "image": "https://sgtcastanheira.github.io/harmonia-em-movimento/images/og.jpg",
+    "logo": "https://sgtcastanheira.github.io/harmonia-em-movimento/assets/icon-512.png",
+    "telephone": "+55 65 99638-6705",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Jaburu, Quadra 33, nº 11, Sala 01",
+      "addressLocality": "Cuiabá",
+      "addressRegion": "MT",
+      "postalCode": "78058-150",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "12:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/hmoviment/"]
+  }
+  </script>
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,6 +69,17 @@
 </head>
 <body>
   <app-root></app-root>
+  <noscript>
+    <main style="max-width: 640px; margin: 0 auto; padding: 32px 20px; font-family: system-ui, sans-serif; line-height: 1.6; color: #123f36;">
+      <h1>Harmonia em Movimento</h1>
+      <p>Clínica multidisciplinar em Cuiabá: fisioterapia, Pilates, psicologia e massoterapia.</p>
+      <p>Rua Jaburu, Quadra 33, nº 11, Sala 01 · CPA IV, Cuiabá–MT · CEP 78058-150</p>
+      <p>Atendimento de segunda a sexta, das 8h às 12h e das 14h às 21h; sábado, das 8h às 12h.</p>
+      <p>Telefone e WhatsApp: (65) 99638-6705</p>
+      <p><a href="https://wa.me/5565996386705?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20Harmonia%20em%20Movimento.">Agendar pelo WhatsApp</a></p>
+      <p>Para ver o site completo, ative o JavaScript do navegador.</p>
+    </main>
+  </noscript>
   <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

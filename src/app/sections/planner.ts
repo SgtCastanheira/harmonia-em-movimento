@@ -31,9 +31,9 @@ const FOR: Record<ModId, string> = {
         @for (m of modList; track m.id) {
           <img [src]="m.image" [alt]="m.name" [style.object-position]="m.pos" [class.on]="mod() === m.id">
         }
-        <div class="pw-bars" role="list" aria-label="Etapas">
+        <div class="pw-bars" role="group" aria-label="Etapas">
           @for (s of order(); track s; let i = $index) {
-            <button type="button" class="sbar" role="listitem" [class.done]="i < idx()" [class.now]="i === idx()" [disabled]="i > maxIdx()" [attr.aria-label]="label(s)" (click)="idx.set(i)"></button>
+            <button type="button" class="sbar" [class.done]="i < idx()" [class.now]="i === idx()" [disabled]="i > maxIdx()" [attr.aria-label]="label(s)" [attr.aria-current]="i === idx() ? 'step' : null" (click)="idx.set(i)"></button>
           }
         </div>
         <span class="pr-cap"><small>{{ mod() ? 'Seu plano' : 'Monte Seu Plano' }}</small><strong>{{ mod() ? cur().name : 'Pilates na HM' }}</strong></span>
@@ -86,9 +86,9 @@ const FOR: Record<ModId, string> = {
             <div class="pw-step">
               <h3>Seu Plano Está Pronto</h3>
               <dl class="pw-sum">
-                <div><dt>Modalidade</dt><dd>{{ cur().name }}</dd><button type="button" (click)="idx.set(order().indexOf('mod'))">Alterar</button></div>
-                <div><dt>Perfil</dt><dd>{{ who() }}</dd>@if (order().includes('prof')) { <button type="button" (click)="edit('prof')">Alterar</button> }</div>
-                <div><dt>Frequência</dt><dd>{{ freq() }}× por semana</dd>@if (order().includes('freq')) { <button type="button" (click)="edit('freq')">Alterar</button> }</div>
+                <div><dt>Modalidade</dt><dd>{{ cur().name }}<button type="button" aria-label="Alterar modalidade" (click)="idx.set(order().indexOf('mod'))">Alterar</button></dd></div>
+                <div><dt>Perfil</dt><dd>{{ who() }}@if (order().includes('prof')) { <button type="button" aria-label="Alterar perfil" (click)="edit('prof')">Alterar</button> }</dd></div>
+                <div><dt>Frequência</dt><dd>{{ freq() }}× por semana@if (order().includes('freq')) { <button type="button" aria-label="Alterar frequência" (click)="edit('freq')">Alterar</button> }</dd></div>
               </dl>
               <div class="pr-cta">
                 <a class="wa-cta" [href]="link()" target="_blank" rel="noopener"><hm-icon name="whatsapp" /><span>Consultar Valores e Horários</span></a>

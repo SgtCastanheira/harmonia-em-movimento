@@ -21,7 +21,7 @@ import { HmIcon } from './icon';
           <a class="solid-btn green" [href]="c.instagram" target="_blank" rel="noopener"><hm-icon name="instagram" />Seguir {{ c.instagramUser }}</a>
         </div>
 
-        <a class="phone" [href]="c.instagram" target="_blank" rel="noopener" aria-label="Abrir o perfil @hmoviment no Instagram">
+        <a class="phone" [href]="c.instagram" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
           <span class="phone-btn l" aria-hidden="true"></span><span class="phone-btn r" aria-hidden="true"></span>
           <span class="screen">
             <span class="ig-bar"><mat-icon aria-hidden="true">arrow_back</mat-icon><strong>{{ c.instagramUser.slice(1) }}</strong><mat-icon aria-hidden="true">more_horiz</mat-icon></span>

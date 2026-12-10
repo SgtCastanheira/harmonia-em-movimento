@@ -1,0 +1,4 @@
+node_modules/
+relatorios/
+test-results/
+playwright-report/

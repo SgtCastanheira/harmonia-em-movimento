@@ -29,7 +29,7 @@ export class Lightbox { data = inject<{ caption: string; src: string }>(MAT_DIAL
               @for (g of items; track g.caption) {
                 <li>
                   <button type="button" class="tile" (click)="open(g)" [attr.tabindex]="copy === 1 ? -1 : null" [attr.aria-label]="'Ampliar foto: ' + g.caption">
-                    <img [src]="g.src" [alt]="copy === 0 ? g.caption : ''" draggable="false">
+                    <img [src]="g.src" alt="" draggable="false">
                     <span>{{ g.caption }}</span>
                   </button>
                 </li>
@@ -43,5 +43,5 @@ export class Lightbox { data = inject<{ caption: string; src: string }>(MAT_DIAL
 })
 export class Gallery {
   items = GALLERY; private dialog = inject(MatDialog);
-  open(g: { caption: string; src: string }) { this.dialog.open(Lightbox, { data: g, maxWidth: '92vw', panelClass: 'hm-dialog' }); }
+  open(g: { caption: string; src: string }) { this.dialog.open(Lightbox, { data: g, maxWidth: '92vw', panelClass: 'hm-dialog', ariaLabel: 'Foto ampliada: ' + g.caption }); }
 }
