@@ -540,3 +540,23 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 .site-header { box-shadow: 0 1px 0 rgba(18,63,54,.06), 0 4px 14px rgba(18,63,54,.05); }
 .rule { width: 40px; height: 2px; border-radius: 2px; }
 .hero-text .lead { max-width: 52ch; }
+
+/* Rodada 5 — menu do celular */
+.mat-mdc-menu-panel { border-radius: 14px !important; border: 1px solid rgba(166,124,46,.35); box-shadow: 0 10px 30px rgba(18,63,54,.18) !important; min-width: 250px !important; }
+.mat-mdc-menu-content { padding: 6px !important; }
+.mat-mdc-menu-item { border-radius: 8px; min-height: 44px !important; }
+.mat-mdc-menu-item .mdc-list-item__primary-text { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.mat-mdc-menu-item:hover, .mat-mdc-menu-item:focus-visible { background: rgba(18,63,54,.07) !important; }
+.mat-mdc-menu-item .hm-icon, .mat-mdc-menu-item .mat-icon { width: 20px; height: 20px; font-size: 20px; margin: 0 !important; flex: none; color: var(--hm-green); }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child { margin-top: 6px; background: var(--hm-green); }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child .mdc-list-item__primary-text { color: #fff; font-weight: 600; justify-content: center; }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child .hm-icon { color: #fff; }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child:hover { background: var(--hm-green-dark) !important; }
+.mat-mdc-menu-item { display: flex !important; align-items: center; gap: 12px; }
+.mat-mdc-menu-item hm-icon { display: inline-flex; width: 20px; height: 20px; flex: none; }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child { justify-content: center; color: #fff; }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child .mdc-list-item__primary-text { flex: 0 1 auto; color: #fff; }
+.mat-mdc-menu-item hm-icon, .mat-mdc-menu-item .hm-icon { width: 20px !important; height: 20px !important; margin: 0 !important; position: static; }
+.mat-mdc-menu-item .hm-icon svg { width: 20px; height: 20px; }
+.mat-mdc-menu-item .mat-mdc-menu-item-text { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.mat-mdc-menu-content > a.mat-mdc-menu-item:last-child .mat-mdc-menu-item-text { color: #fff; font-weight: 600; justify-content: center; width: 100%; }
