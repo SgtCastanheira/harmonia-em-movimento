@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Gallery } from './gallery';
 
@@ -56,6 +56,24 @@ import { Gallery } from './gallery';
     </section>`,
 })
 export class Clinic {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    afterNextRender(() => {
+      // Sem mouse não há hover: a foto ganha cor ao passar pela faixa central da tela e ao toque.
+      if (!matchMedia('(hover: none)').matches) return;
+      const itens = this.el.nativeElement.querySelectorAll<HTMLElement>('.partner, .crew-item');
+      const io = new IntersectionObserver(
+        es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)),
+        { rootMargin: '-38% 0px -38% 0px' },
+      );
+      itens.forEach(i => {
+        io.observe(i);
+        i.addEventListener('click', () => i.classList.toggle('on'));
+      });
+    });
+  }
+
   /** CEOs. */
   readonly ceos = [
     { id: 'leticia', name: 'Dra. Letícia Felix Alvarenga Ferreira', role: 'CEO · Fisioterapeuta', reg: 'CREFITO-9 nº 397417-F', foto: true },

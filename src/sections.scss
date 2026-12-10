@@ -643,7 +643,6 @@ a.back-link { min-height: 44px; margin-bottom: 8px; }
 .crew-item:hover .cor, .crew-item:focus-within .cor { opacity: 1; }
 .crew-item:hover .crew-photo img { transform: scale(1.04); }
 .crew-name { display: block; padding-top: 14px; font-family: var(--hm-serif, Georgia, serif); font-size: 1.15rem; color: var(--hm-green); }
-@media (hover: none) { .crew-photo .cor { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .crew-photo img { transition: none; } }
 
 /* ---------- Sócia: retrato em destaque, moldura dourada e filete interno ---------- */
@@ -660,7 +659,6 @@ a.back-link { min-height: 44px; margin-bottom: 8px; }
 .partner-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: opacity .7s ease; }
 .partner-photo .cor { opacity: 0; }
 .partner:hover .cor, .partner:focus-within .cor { opacity: 1; }
-@media (hover: none) { .partner-photo .cor { opacity: 1; } }
 .partner figcaption { display: grid; gap: 6px; padding-top: 18px; }
 .partner-name { font-family: var(--hm-serif, Georgia, serif); font-size: 1.5rem; line-height: 1.25; color: var(--hm-green); }
 .partner-role { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8a6420; }
@@ -673,3 +671,7 @@ a.back-link { min-height: 44px; margin-bottom: 8px; }
 
 /* O botão mora dentro do .footer: impede que `.footer a` (display:block, padding) descentralize o ícone */
 .footer a.fab { display: grid; place-items: center; padding: 0; }
+
+/* Toque (sem hover): a foto ganha cor ao passar pelo centro da tela ou ao ser tocada */
+.crew-item.on .cor, .partner.on .cor { opacity: 1; }
+.crew-item, .partner { -webkit-tap-highlight-color: transparent; cursor: pointer; }
