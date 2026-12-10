@@ -22,7 +22,7 @@ import { Gallery } from './gallery';
       <div class="wrap">
         <div class="ceos">
           @for (m of ceos; track m.id) {
-            <figure class="partner">
+            <figure class="diretor">
               <div class="partner-photo">
                 @if (m.foto) {
                   <img [src]="'images/equipe/' + m.id + '-pb.webp'" [alt]="m.name" width="720" height="960">
@@ -62,7 +62,7 @@ export class Clinic {
     afterNextRender(() => {
       // Sem mouse não há hover: a foto ganha cor ao passar pela faixa central da tela e ao toque.
       if (!matchMedia('(hover: none)').matches) return;
-      const itens = this.el.nativeElement.querySelectorAll<HTMLElement>('.partner, .crew-item');
+      const itens = this.el.nativeElement.querySelectorAll<HTMLElement>('.diretor, .crew-item');
       const io = new IntersectionObserver(
         es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)),
         { rootMargin: '-38% 0px -38% 0px' },
@@ -74,10 +74,10 @@ export class Clinic {
     });
   }
 
-  /** CEOs. */
+  /** Direção da clínica. O cargo da Beatriz ainda precisa ser confirmado com ela. */
   readonly ceos = [
-    { id: 'leticia', name: 'Dra. Letícia Felix Alvarenga Ferreira', role: 'CEO · Fisioterapeuta', reg: 'CREFITO-9 nº 397417-F', foto: true },
-    { id: 'beatriz', name: 'Dra. Beatriz Felix', role: 'CEO', reg: '', foto: true },
+    { id: 'leticia', name: 'Dra. Letícia Felix Alvarenga Ferreira', role: 'Diretora Geral e Responsável Técnica', reg: 'CREFITO-9 nº 397417-F', foto: true },
+    { id: 'beatriz', name: 'Dra. Beatriz Felix', role: 'Diretora Auxiliar', reg: '', foto: true },
   ];
   readonly crew = [
     { id: 'camila', name: 'Dra. Camila', role: 'Fisioterapeuta' },
