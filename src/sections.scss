@@ -567,3 +567,10 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 .tl .tl-body { box-shadow: 0 1px 2px rgba(18,63,54,.06); border-color: rgba(166,124,46,.4); }
 .chat { border-width: 1px; }
 .bub { box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+
+/* Rodada 7 — diálogos (avisos e instalar) */
+.mat-mdc-dialog-container { --mdc-dialog-container-shape: 20px; --mdc-dialog-subhead-weight: 700; --mdc-dialog-subhead-color: var(--hm-forest); --mdc-dialog-subhead-size: 1.3rem; }
+.mat-mdc-dialog-surface { box-shadow: 0 20px 50px rgba(18,63,54,.3) !important; border: 1px solid rgba(166,124,46,.3); }
+.pwa-step, .pwa li { border-width: 1px !important; box-shadow: 0 1px 2px rgba(18,63,54,.05); }
+.mat-mdc-dialog-title { letter-spacing: -.01em; }
+.mat-mdc-dialog-title, h2.mat-mdc-dialog-title { font: 700 1.25rem Inter, sans-serif !important; color: var(--hm-forest) !important; }
