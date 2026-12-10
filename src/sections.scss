@@ -603,3 +603,9 @@ img { -webkit-user-drag: none; }
   .guide > .card { padding: 0; border: 0 !important; background: transparent; box-shadow: none; }
   .guide > .card:hover { box-shadow: none; }
 }
+
+/* Botão secundário estilo shadcn (outline) */
+.pr-more { border-width: 1px !important; background: #fff !important; box-shadow: 0 1px 2px rgba(18,63,54,.08); border-radius: 12px; transition: background .2s, color .2s, box-shadow .2s; }
+.pr-more:hover { background: var(--hm-green) !important; color: #fff !important; box-shadow: 0 6px 14px rgba(11,90,75,.25); }
+.rp:hover { box-shadow: 0 10px 26px rgba(18,63,54,.14); border-color: var(--hm-gold); }
+.rp { transition: box-shadow .2s, border-color .2s; }
