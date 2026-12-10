@@ -523,3 +523,12 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 .solid-btn:hover { box-shadow: 0 6px 14px rgba(18,63,54,.22); transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 #convenios .pt-head { display: grid; justify-items: center; } #convenios .eyebrow { margin-bottom: 8px; }
+
+/* Rodada 3 — rodapé, localização */
+.footer a { text-decoration: none; opacity: .92; transition: color .2s, opacity .2s; } .footer a:hover { opacity: 1; text-decoration: underline; }
+.foot-grid nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-content: start; } .foot-grid nav h3 { grid-column: 1 / -1; }
+.foot-grid nav a { min-height: 40px; }
+.footer .install-btn, .footer .foot-end { margin-top: 12px; }
+.loc-grid .card, .loc-grid .hours { border-width: 1px; }
+.loc-grid iframe, .map { border-width: 1px !important; box-shadow: 0 1px 3px rgba(18,63,54,.12); }
+.cta-footer, .cta-band { background-image: radial-gradient(ellipse at top, rgba(255,255,255,.06), transparent 60%); }
