@@ -15,8 +15,8 @@ import { CtaFooter } from '../sections/footer';
   selector: 'hm-home',
   imports: [Header, Hero, Services, Guide, Pilates, Clinic, Steps, Faq, Instagram, Location, CtaFooter],
   template: `
-    <hm-header />
-    <main>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a><hm-header />
+    <main id="conteudo" tabindex="-1">
       <hm-hero /><hm-services /><hm-guide /><hm-pilates /><hm-clinic />
       <hm-steps /><hm-faq /><hm-instagram /><hm-location />
     </main>

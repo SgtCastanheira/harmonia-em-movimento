@@ -11,8 +11,8 @@ import { MODALITIES, PROFILES, READY_PLANS, whatsappLink } from '../data/clinic'
   selector: 'hm-planos',
   imports: [RouterLink, MatExpansionModule, MatIconModule, Header, CtaFooter, Planner],
   template: `
-    <hm-header />
-    <main>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a><hm-header />
+    <main id="conteudo" tabindex="-1">
       <section class="plans-hero">
         <div class="wrap ph-grid">
           <div>
