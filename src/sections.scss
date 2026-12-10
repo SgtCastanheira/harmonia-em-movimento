@@ -496,3 +496,14 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 #convenios .pt-head { text-align: center; margin-bottom: 18px; }
 #convenios h3 { margin: 4px 0 0; font-size: 1.15rem; }
 @media (max-width: 959px) { .ig .phone, .ig .phone-wrap { display: none; } }
+
+/* Refinamento no estilo shadcn/ui: bordas finas, sombras suaves, anel de foco */
+:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(166,124,46,.45); border-radius: 8px; }
+.card { border: 1px solid rgba(166,124,46,.45); box-shadow: 0 1px 2px rgba(18,63,54,.06), 0 1px 3px rgba(18,63,54,.05); transition: box-shadow .2s, border-color .2s, transform .2s; }
+.card:hover { border-color: var(--hm-gold); box-shadow: 0 6px 16px rgba(18,63,54,.10); }
+.eyebrow { display: inline-flex; width: fit-content; padding: 4px 12px; border-radius: 999px; background: rgba(166,124,46,.12); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.dark .eyebrow { background: rgba(255,255,255,.1); }
+.rp, .tl > *, .tile { transition: box-shadow .2s, transform .2s; }
+.tile { border-width: 1px; box-shadow: 0 1px 3px rgba(18,63,54,.12); }
+.wa-cta { box-shadow: 0 1px 2px rgba(18,63,54,.2); }
+.wa-cta:hover { box-shadow: 0 6px 14px rgba(11,90,75,.28); transform: translateY(-1px); }
