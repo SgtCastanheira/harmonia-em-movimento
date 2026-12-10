@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sgtcastanheira.github.io/harmonia-em-movimento/sitemap.xml
