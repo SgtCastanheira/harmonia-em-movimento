@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Header } from '../sections/header';
 import { Hero } from '../sections/hero';
 import { Services } from '../sections/services';
@@ -13,9 +14,9 @@ import { CtaFooter } from '../sections/footer';
 
 @Component({
   selector: 'hm-home',
-  imports: [Header, Hero, Services, Guide, Pilates, Clinic, Steps, Faq, Instagram, Location, CtaFooter],
+  imports: [RouterLink, Header, Hero, Services, Guide, Pilates, Clinic, Steps, Faq, Instagram, Location, CtaFooter],
   template: `
-    <a class="skip" href="#conteudo">Pular para o conteúdo</a><hm-header />
+    <a class="skip" routerLink="." fragment="conteudo">Pular para o conteúdo</a><hm-header />
     <main id="conteudo" tabindex="-1">
       <hm-hero /><hm-services /><hm-guide /><hm-pilates /><hm-clinic />
       <hm-steps /><hm-faq /><hm-instagram /><hm-location />

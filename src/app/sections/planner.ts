@@ -87,8 +87,8 @@ const FOR: Record<ModId, string> = {
               <h3>Seu Plano Está Pronto</h3>
               <dl class="pw-sum">
                 <div><dt>Modalidade</dt><dd>{{ cur().name }}</dd><button type="button" (click)="idx.set(order().indexOf('mod'))">Alterar</button></div>
-                <div><dt>Perfil</dt><dd>{{ who() }}</dd><button type="button" (click)="edit('prof')">Alterar</button></div>
-                <div><dt>Frequência</dt><dd>{{ freq() }}× por semana</dd><button type="button" (click)="edit('freq')">Alterar</button></div>
+                <div><dt>Perfil</dt><dd>{{ who() }}</dd>@if (order().includes('prof')) { <button type="button" (click)="edit('prof')">Alterar</button> }</div>
+                <div><dt>Frequência</dt><dd>{{ freq() }}× por semana</dd>@if (order().includes('freq')) { <button type="button" (click)="edit('freq')">Alterar</button> }</div>
               </dl>
               <div class="pr-cta">
                 <a class="wa-cta" [href]="link()" target="_blank" rel="noopener"><hm-icon name="whatsapp" /><span>Consultar Valores e Horários</span></a>

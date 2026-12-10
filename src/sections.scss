@@ -64,7 +64,7 @@
 .rear ul { margin: 0; padding-left: 18px; font-size: .92rem; color: var(--hm-ink); display: grid; gap: 2px; }
 .rear .wa-cta { margin-top: auto; width: 100%; }
 .flip-back { background: none; border: 0; color: var(--hm-muted); font-size: .85rem; text-decoration: underline; cursor: pointer; padding: 2px; align-self: center; }
-@media (hover: hover) { .flip-back { display: none; } }
+@media (hover: hover) and (any-pointer: fine) and (not (any-pointer: coarse)) { .flip-back { display: none; } }
 .flip:not(.flipped) .rear a, .flip:not(.flipped) .rear button { visibility: hidden; }
 @media (max-width: 700px) {
   .grid.flip-grid { display: flex; grid-template-columns: none; gap: 14px; overflow-x: auto; padding: 4px 20px 14px; margin: 0 -20px; scrollbar-width: none; }
@@ -627,3 +627,9 @@ img { -webkit-user-drag: none; }
 .line-btn.on-mint { border-width: 1px; background: #fff; border-color: rgba(166,124,46,.6); border-radius: 12px; box-shadow: 0 1px 2px rgba(18,63,54,.08); }
 .line-btn.on-mint:hover { background: var(--hm-green); color: #fff; border-color: var(--hm-green); }
 .ph-img { border-width: 1px !important; box-shadow: 0 10px 30px rgba(18,63,54,.15); }
+
+/* Alvos de toque de pelo menos 44px (barras do assistente e link de voltar) */
+.sbar { height: 36px; }
+.sbar::before { top: 16px; }
+a.back-link { min-height: 44px; margin-bottom: 8px; }
+.pw-sum button { min-height: 40px; padding: 0 8px; }

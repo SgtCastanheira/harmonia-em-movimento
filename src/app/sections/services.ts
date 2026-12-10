@@ -22,7 +22,7 @@ const DIR = -1;
               (pointerenter)="mouse($event, s.id, true)" (pointerleave)="mouse($event, s.id, false)"
               (focusin)="focus($event, s.id, true)" (focusout)="focus($event, s.id, false)">
               <div class="flip-in" [style.transform]="'rotateY(' + angle()[s.id] + 'deg)'">
-                <button type="button" class="face front" (click)="tap(s.id)" [attr.aria-label]="s.name + ': ver detalhes'" [attr.aria-expanded]="!!flipped()[s.id]">
+                <button type="button" class="face front" (click)="tap(s.id, $event)" [attr.aria-label]="s.name + ': ver detalhes'" [attr.aria-expanded]="!!flipped()[s.id]">
                   <img [src]="s.image" alt="" [style.--pos]="s.pos">
                   <span class="shade"></span>
                   <span class="front-text">
@@ -39,7 +39,7 @@ const DIR = -1;
                   <a class="wa-cta" [href]="wa(s.message)" target="_blank" rel="noopener">
                     <hm-icon name="whatsapp" /><span>Falar sobre {{ s.name }}</span>
                   </a>
-                  <button type="button" class="flip-back" (click)="tap(s.id)">Voltar</button>
+                  <button type="button" class="flip-back" (click)="back(s.id)">Voltar</button>
                 </div>
               </div>
             </article>
@@ -86,5 +86,10 @@ export class Services implements AfterViewInit, OnDestroy {
     if (on) { if ((e.target as HTMLElement).matches(':focus-visible')) this.turn(id, true); }
     else if (!box.contains(e.relatedTarget as Node | null)) this.turn(id, false);
   }
-  tap(id: string) { if (!matchMedia('(hover: hover)').matches) this.turn(id, !this.flipped()[id]); }
+  back(id: string) { this.turn(id, false); }
+  /** Mouse vira ao passar por cima; toque (inclusive em notebook com tela sensível) vira ao tocar. */
+  tap(id: string, e?: Event) {
+    const type = (e as PointerEvent | undefined)?.pointerType;
+    if (type === 'touch' || type === 'pen' || !matchMedia('(hover: hover)').matches) this.turn(id, !this.flipped()[id]);
+  }
 }
