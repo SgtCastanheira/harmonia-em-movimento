@@ -507,3 +507,19 @@ a.back-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 
 .tile { border-width: 1px; box-shadow: 0 1px 3px rgba(18,63,54,.12); }
 .wa-cta { box-shadow: 0 1px 2px rgba(18,63,54,.2); }
 .wa-cta:hover { box-shadow: 0 6px 14px rgba(11,90,75,.28); transform: translateY(-1px); }
+
+/* Rodada 2 — padrões shadcn: tabs segmentadas, acordeão, opções */
+.tabs2 { border: 0; background: rgba(18,63,54,.08); padding: 4px; gap: 4px; border-radius: 12px; }
+.tabs2 button, .tabs2 button + button { border: 0; border-radius: 9px; min-height: 42px; transition: background .2s, box-shadow .2s, color .2s; }
+.tabs2 button.on { background: #fff; color: var(--hm-forest); box-shadow: 0 1px 3px rgba(18,63,54,.18); }
+.faq-list .mat-expansion-panel.faq-item { border: 1px solid rgba(166,124,46,.4); box-shadow: 0 1px 2px rgba(18,63,54,.05); }
+.faq-list .mat-expansion-panel.faq-item.mat-expanded { box-shadow: 0 6px 16px rgba(18,63,54,.09); }
+.faq-item .mat-expansion-panel-header:hover { background: rgba(18,63,54,.03); }
+.pw-opt, .pw-mod, .goal, .rp { border-width: 1px !important; }
+.pw-opt, .pw-mod { box-shadow: 0 1px 2px rgba(18,63,54,.06); transition: box-shadow .2s, border-color .2s, background .2s; }
+.pw-opt:hover, .pw-mod:hover { box-shadow: 0 4px 12px rgba(18,63,54,.1); }
+.goal { box-shadow: 0 1px 2px rgba(18,63,54,.05); }
+.install-btn, .solid-btn { transition: box-shadow .2s, transform .2s, background .2s; }
+.solid-btn:hover { box-shadow: 0 6px 14px rgba(18,63,54,.22); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#convenios .pt-head { display: grid; justify-items: center; } #convenios .eyebrow { margin-bottom: 8px; }
