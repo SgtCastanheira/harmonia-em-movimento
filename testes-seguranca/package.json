@@ -1,0 +1,17 @@
+{
+  "name": "harmonia-testes-seguranca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes de segurança do site Harmonia em Movimento (Playwright), em estrutura de suíte E2E (features, specs, Page Objects e fixtures)",
+  "scripts": {
+    "test": "playwright test",
+    "test:publicado": "APP_URL=https://sgtcastanheira.github.io/harmonia-em-movimento/ playwright test",
+    "relatorio": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
