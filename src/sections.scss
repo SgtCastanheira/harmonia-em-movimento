@@ -622,3 +622,8 @@ img { -webkit-user-drag: none; }
 .cta .wa-cta, .cta .wa-cta.light { box-shadow: 0 10px 30px rgba(0,0,0,.3), 0 0 0 4px rgba(233,217,180,.14); }
 .cta .wa-cta:hover { box-shadow: 0 14px 36px rgba(0,0,0,.35), 0 0 0 6px rgba(233,217,180,.2); }
 .footer { background: linear-gradient(180deg, #0c2f28, #0a2823); }
+
+/* Página de planos: botão outline e imagem com acabamento */
+.line-btn.on-mint { border-width: 1px; background: #fff; border-color: rgba(166,124,46,.6); border-radius: 12px; box-shadow: 0 1px 2px rgba(18,63,54,.08); }
+.line-btn.on-mint:hover { background: var(--hm-green); color: #fff; border-color: var(--hm-green); }
+.ph-img { border-width: 1px !important; box-shadow: 0 10px 30px rgba(18,63,54,.15); }

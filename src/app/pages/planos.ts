@@ -22,7 +22,7 @@ import { MODALITIES, PROFILES, READY_PLANS, whatsappLink } from '../data/clinic'
             <p class="lead">Escolha quem vai praticar, a modalidade e a frequência. Em poucos cliques você chama a equipe pelo WhatsApp com o plano já escolhido, e nós informamos valores e horários.</p>
             <div class="btn-row">
               <a class="solid-btn dark-on-mint" routerLink="." fragment="montar" (click)="tab.set('montar')">Montar Meu Plano<mat-icon aria-hidden="true">arrow_downward</mat-icon></a>
-              <a class="line-btn on-mint" routerLink="." fragment="tabela">Ver Todos os Planos</a>
+              <a class="line-btn on-mint" routerLink="." fragment="montar" (click)="tab.set('prontos')">Planos Prontos</a>
             </div>
           </div>
           <img class="ph-img" src="images/estudio.jpg" alt="Estúdio de Pilates da Harmonia em Movimento">
