@@ -597,3 +597,9 @@ img { -webkit-user-drag: none; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
 .card, .result, .tile, .map, .hours, .faq-help, .pw, .summary, .mod, .opt, .pw-mod, .nt-item img, .contact, .avatar, .chat { border-width: 1px !important; }
 .pw, .faq-help, .hours, .summary { box-shadow: 0 1px 3px rgba(18,63,54,.08), 0 8px 24px rgba(18,63,54,.06); }
+
+/* Guia: sem cartão duplo no celular */
+@media (max-width: 899px) {
+  .guide > .card { padding: 0; border: 0 !important; background: transparent; box-shadow: none; }
+  .guide > .card:hover { box-shadow: none; }
+}
